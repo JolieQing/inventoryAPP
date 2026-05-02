@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#FFD6E0">
+    <title>生活物资管理</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="date-display">
+                        <span class="date-text" id="currentDate"></span>
+                    </div>
+                    <div class="weather-display" id="weatherDisplay">
+                        <span class="weather-icon">🌤️</span>
+                        <span class="weather-text">晴天 26°C</span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="header-decoration">✿</div>
+                </div>
+            </div>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-tab="all">全部物品</button>
+            <button class="nav-tab" data-tab="food">食品</button>
+            <button class="nav-tab" data-tab="daily">日用品</button>
+            <button class="nav-tab" data-tab="other">其他</button>
+        </nav>
+
+        <div class="search-section">
+            <input type="text" class="search-input" id="searchInput" placeholder="搜索物品...">
+            <button class="search-btn" id="searchBtn">🔍</button>
+        </div>
+
+        <main class="main-content">
+            <div class="stats-row">
+                <div class="stat-card pink">
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="totalCount">0</span>
+                        <span class="stat-label">总物品</span>
+                    </div>
+                </div>
+                <div class="stat-card blue">
+                    <div class="stat-icon">🥫</div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="foodCount">0</span>
+                        <span class="stat-label">食品</span>
+                    </div>
+                </div>
+                <div class="stat-card yellow">
+                    <div class="stat-icon">🧴</div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="dailyCount">0</span>
+                        <span class="stat-label">日用品</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="items-container" id="itemsContainer">
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-icon">🌸</div>
+                    <p class="empty-text">还没有添加物品</p>
+                    <p class="empty-hint">点击下方按钮添加新物品</p>
+                </div>
+            </div>
+        </main>
+
+        <button class="fab-button" id="addBtn">
+            <span class="fab-icon">+</span>
+        </button>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">添加物品</h2>
+                <button class="modal-close" id="modalClose">✕</button>
+            </div>
+            <form class="modal-form" id="itemForm">
+                <div class="form-group">
+                    <label>物品名称</label>
+                    <input type="text" class="form-input" id="itemName" required placeholder="请输入物品名称">
+                </div>
+                <div class="form-group">
+                    <label>分类</label>
+                    <select class="form-select" id="itemCategory" required>
+                        <option value="food">食品</option>
+                        <option value="daily">日用品</option>
+                        <option value="other">其他</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>数量</label>
+                    <input type="number" class="form-input" id="itemQuantity" required min="1" value="1">
+                </div>
+                <div class="form-group">
+                    <label>备注</label>
+                    <textarea class="form-textarea" id="itemNote" placeholder="添加备注信息..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>购买日期</label>
+                    <input type="date" class="form-input" id="itemDate" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">取消</button>
+                    <button type="submit" class="btn btn-primary">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
